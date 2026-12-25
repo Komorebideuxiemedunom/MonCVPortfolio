@@ -78,3 +78,5 @@ export function chemin(cles,tension=.4,{regulier=.55,sigma=.07,arrondi=.022}={})
 // Preparation en coulisses : on rend la main a chaque etape, et on attend si le visiteur defile
 export const rythme={occupe:()=>false,prof:null,t:0};
 export const pause=async()=>{if(rythme.prof)rythme.prof.push([Math.round(performance.now()-rythme.t),(new Error().stack.split('\n')[2]||'').replace(/.*\/js\//,'')]);await new Promise(r=>{const k=setTimeout(r,120);requestAnimationFrame(()=>{clearTimeout(k);setTimeout(r,0);});});while(rythme.occupe())await new Promise(r=>setTimeout(r,50));rythme.t=performance.now();};
+// Un seul generateur de reflets pour toute la page : en recreer un par lieu recompile ses programmes et fige l'image
+let reflets=null;export const pmrem=r=>reflets??=new T.PMREMGenerator(r);

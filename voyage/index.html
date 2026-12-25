@@ -4,9 +4,19 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#102338">
-  <meta name="description" content="Lucas Dansac. Communication, marketing et gestion de projet digital. Un portfolio à découvrir au fil d'un voyage.">
-  <title>Lucas Dansac · Le voyage commence</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Lucas Dansac. Communication, marketing et gestion de projet digital. En poste chez Q-Leap, au Luxembourg. Visite guidée en 3D ou site classique.">
+  <title>Lucas Dansac, communication et gestion de projet digital</title>
+  <script>if(/^#(about|resume|services|skills|portfolio|qleap|testimonials|passions|contact)$/.test(location.hash))location.replace('classique.html'+location.hash);</script>
+  <!--META--><link rel="icon" href="./assets/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icone-180.png">
+  <link rel="canonical" href="https://lucasdansac.com/voyage/">
+  <link rel="alternate" hreflang="fr" href="https://lucasdansac.com/voyage/">
+  <link rel="alternate" hreflang="en" href="https://lucasdansac.com/voyage/en.html">
+  <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Lucas Dansac, communication et gestion de projet digital"><meta property="og:description" content="En poste chez Q-Leap, au Luxembourg. Visite guidée en 3D ou site classique.">
+  <meta property="og:url" content="https://lucasdansac.com/voyage/"><meta property="og:image" content="https://lucasdansac.com/voyage/assets/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lucas Dansac","url":"https://lucasdansac.com/","jobTitle":"Chargé de communication et marketing digital","worksFor":{"@type":"Organization","name":"Q-Leap"},"sameAs":["https://www.linkedin.com/in/lucas-dansac/","https://github.com/Komorebideuxiemedunom"]}</script><!--/META-->
   <link rel="preload" href="./BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/addons/"}}</script>
@@ -14,11 +24,13 @@
 <body>
   <a class="skip" href="#journey">Aller au voyage</a>
   <canvas id="scene" aria-label="Décor 3D du voyage. Un train crème et vermillon quitte une gare sous la pluie, puis passe sur un viaduc au bord de la place Stanislas, à Nancy, longe la mer à Cannes au soleil couchant, franchit un grand pont de pierre au Luxembourg en automne, puis l’on traverse une salle de conférence en fête, un bureau la nuit, un lac sous les aurores et une plaine au lever du jour."></canvas>
-  <header><a class="monogram" href="#">Lucas Dansac</a><div class="outils"><button id="etapes" aria-expanded="false" aria-controls="menu">Étapes</button><nav id="menu" aria-label="Étapes du voyage"><a href="#nancy" data-i="1">Nancy</a><a href="#cannes" data-i="2">Cannes</a><a href="#luxembourg" data-i="3">Luxembourg</a><a href="#q-leap" data-i="4">Q-Leap</a><a href="#la-nuit" data-i="5">La nuit</a><a href="#ailleurs" data-i="6">Ailleurs</a><a href="#la-suite" data-i="7">La suite</a></nav><button id="motion" aria-pressed="false">Pause</button></div></header>
+  <header><a class="monogram" href="#">Lucas Dansac</a><div class="outils"><a class="ecrire" href="mailto:lucas.dansac@gmail.com">M’écrire</a><button id="etapes" aria-expanded="false" aria-controls="menu">Étapes</button><nav id="menu" aria-label="Étapes du voyage"><a href="#nancy" data-i="1">Nancy</a><a href="#cannes" data-i="2">Cannes</a><a href="#luxembourg" data-i="3">Luxembourg</a><a href="#q-leap" data-i="4">Q-Leap</a><a href="#la-nuit" data-i="5">Mes apps</a><a href="#ailleurs" data-i="6">Loisirs</a><a href="#la-suite" data-i="7">Contact</a><a class="autre" href="classique.html">Site classique</a><a class="autre" href="en.html" lang="en" hreflang="en">English</a></nav><button id="motion" aria-pressed="false">Pause</button></div></header>
   <main id="journey">
     <div class="intro" id="intro">
       <h1>Lucas<br>Dansac</h1>
       <p class="profession">Communication, marketing et gestion de projet digital</p>
+      <p class="poste">En poste chez Q-Leap, au Luxembourg.</p>
+      <p class="invite"><span class="souris">Fais défiler</span><span class="doigt">Glisse vers le haut</span>, le train part.</p>
     </div>
     <section class="etape" id="nancy" aria-labelledby="t-nancy">
       <div inert class="bloc" data-de="1.06" data-a="1.42"><h2 id="t-nancy">Nancy</h2><p class="dates">2018 à 2021</p><h3>Tout commence par les mots.</h3><p>Licence Information-Communication. J’apprends à parler à un public, je dessine mes premiers logos, je monte mes premières pages web.</p></div>
@@ -26,35 +38,59 @@
     </section>
     <section class="etape" id="cannes" aria-labelledby="t-cannes">
       <div inert class="bloc" data-de="2.05" data-a="2.40"><h2 id="t-cannes">Cannes</h2><p class="dates">2021 à 2023</p><h3>Je pars apprendre à faire des jeux.</h3><p>Master en management de la création numérique. Je découvre mon vrai métier : faire avancer des gens très différents vers la même sortie.</p></div>
-      <div inert class="bloc" data-de="2.48" data-a="2.72"><h3>Trois, cinq, six, puis douze personnes.</h3><p>Un musée du parfum à visiter en jouant, un escape game avec Scalian, un roguelite. À chaque projet, l’équipe et le backlog changent.</p></div>
-      <div inert class="bloc projets" data-de="2.76" data-a="3.1"><h3>Ce qu’on a construit.</h3><p>Un voilier par projet. <span class="souris">Passe la souris dessus</span><span class="doigt">Touche-le</span> pour en savoir plus.</p><ul><li><a href="../portfolio-details-4.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/app-1.webp" alt="" width="56" height="56" decoding="async"><span><b>The Morrigan</b><small>Équipe de 6</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/ttu.webp" alt="" width="56" height="56" decoding="async"><span><b>Towards the Unknown</b><small>Équipe de 6</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-5.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/planetherium.webp" alt="" width="56" height="56" decoding="async"><span><b>Planetherium</b><small>Game jam</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-6.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/liegion.webp" alt="" width="56" height="56" decoding="async"><span><b>Liegion</b><small>Game jam 2025</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-7.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/tte.webp" alt="" width="56" height="56" decoding="async"><span><b>Through Their Eyes</b><small>Projet perso</small><i class="sr">(nouvel onglet)</i></span></a></li></ul></div>
+      <div inert class="bloc" data-de="2.48" data-a="2.72"><h3>J’apprends à mener une équipe.</h3><p>Un musée du parfum à visiter en jouant, un escape game à douze avec Scalian, un jeu d’exploration à six. Je suis chef de projet : je tiens le planning et je répartis le travail.</p></div>
+      <div inert class="bloc projets" data-de="2.76" data-a="3.1"><h3>Ce qu’on a construit.</h3><p>Un voilier par jeu, à Cannes et après. <span class="souris">Passe la souris dessus</span><span class="doigt">Touche-le</span> pour en savoir plus.</p><ul><li><a href="portfolio-details-4.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/app-1.webp" alt="" width="56" height="56" decoding="async"><span><b>The Morrigan</b><small>Équipe de 6, 2022</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/ttu.webp" alt="" width="56" height="56" decoding="async"><span><b>Towards the Unknown</b><small>Équipe de 6, 2023</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-5.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/planetherium.webp" alt="" width="56" height="56" decoding="async"><span><b>Planetherium</b><small>Fait en 3 jours, 2024</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-6.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/liegion.webp" alt="" width="56" height="56" decoding="async"><span><b>Liegion</b><small>Concours, 2025</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-7.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/tte.webp" alt="" width="56" height="56" decoding="async"><span><b>Through Their Eyes</b><small>En cours</small><i class="sr">(nouvel onglet)</i></span></a></li></ul></div>
     </section>
     <section class="etape" id="luxembourg" aria-labelledby="t-luxembourg">
-      <div inert class="bloc" data-de="3.06" data-a="3.40"><h2 id="t-luxembourg">Luxembourg</h2><p class="dates">2023 à 2025</p><h3>Retour au nord, côté entreprise.</h3><p>Six mois chez Foyer Assurances. Je refais un parcours utilisateur, de l’audit aux tests, et je coordonne plusieurs services.</p></div>
-      <div inert class="bloc" data-de="3.56" data-a="3.98"><h3>Puis le cinéma, en coulisses.</h3><p>Assistant de production audiovisuelle à Contern : plusieurs projets à suivre en même temps et des outils Excel faits maison.</p><blockquote><p>« Assez rapidement, nous avons pu le laisser en autonomie. »</p><footer>Aurélien Antezac, Production Manager, Mélusine Studio</footer></blockquote></div>
+      <div inert class="bloc" data-de="3.06" data-a="3.40"><h2 id="t-luxembourg">Luxembourg</h2><p class="dates">2023, puis 2025</p><h3>Retour au nord, côté entreprise.</h3><p>Six mois de stage chez Foyer Assurances. Je refais un parcours utilisateur, de l’audit aux tests, et je coordonne plusieurs services.</p></div>
+      <div inert class="bloc" data-de="3.56" data-a="3.98"><h3>Puis le cinéma, en coulisses.</h3><p>Cinq mois de stage chez Mélusine Studio, à Contern. J’aide la production de deux longs métrages et je fabrique les outils Excel qui vont avec.</p><blockquote><p>« Assez rapidement, nous avons pu le laisser en autonomie. »</p><footer>Aurélien Antezac, Production Manager, Mélusine Studio</footer></blockquote></div>
     </section>
     <section class="etape" id="q-leap" aria-labelledby="t-q-leap">
       <div inert class="bloc" data-de="4.06" data-a="4.34"><h2 id="t-q-leap">Q-Leap</h2><p class="dates">Depuis juin 2026</p><h3>Ici, tout se rejoint.</h3><p>Communication, marketing et gestion de projet dans le même poste. Quatre sites migrés, deux pages LinkedIn, deux produits à faire connaître.</p></div>
-      <div inert class="bloc" data-de="4.38" data-a="4.66"><h3>Ce soir-là, les portes s’ouvrent.</h3><p>Le Luxembourg Software Testing Event 2026. Le backlog, les sponsors, les stands, le traiteur, les e-mailings, les vidéos : je m’en occupe jusqu’au bout.</p></div>
-      <div inert class="bloc" data-de="4.70" data-a="4.98"><h3>Le jour J, je suis dans la salle.</h3><p>En staff, je règle les problèmes au fur et à mesure. Objectif de l’édition : 400 inscriptions.</p></div>
+      <div inert class="bloc" data-de="4.38" data-a="4.66"><h3>Ce soir-là, les portes s’ouvrent.</h3><p>Le Luxembourg Software Testing Event 2026. Le planning, les sponsors, les stands, le traiteur, les e-mailings, les vidéos : je m’en occupe jusqu’au bout.</p></div>
+      <div inert class="bloc" data-de="4.70" data-a="4.98"><h3>460 inscriptions.</h3><p>On en visait 400. Et le jour J, je suis dans la salle, à régler les problèmes au fur et à mesure.</p></div>
     </section>
     <section class="etape" id="la-nuit" aria-labelledby="t-la-nuit">
-      <div inert class="bloc" data-de="5.06" data-a="5.42"><h2 id="t-la-nuit">La nuit</h2><p class="dates">Je code mes propres apps</p><h3>Dix apps, sur mon temps libre.</h3><p>Je les imagine, je les dessine, je les développe avec l’IA et je les publie.</p></div>
-      <div inert class="bloc projets" data-de="5.48" data-a="5.90"><h3>Une fenêtre allumée pour chacune.</h3><p><span class="souris">Passe la souris sur un écran</span><span class="doigt">Touche un écran</span> pour en savoir plus.</p><ul><li><a href="../portfolio-details-9.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/jobrick.webp" alt="" width="56" height="56" decoding="async"><span><b>Jobrick</b><small>Veille d’offres</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-12.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/attime.webp" alt="" width="56" height="56" decoding="async"><span><b>AtTime</b><small>Chasse aux montres</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-10.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/produit-confidentiel.webp" alt="" width="56" height="56" decoding="async"><span><b>Produit SaaS, IA</b><small>Confidentiel</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-8.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/yet.webp" alt="" width="56" height="56" decoding="async"><span><b>YET</b><small>App iPhone, en bêta</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="../portfolio-details-11.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/gymbros.webp" alt="" width="56" height="56" decoding="async"><span><b>Gymbros</b><small>Sur l’App Store</small><i class="sr">(nouvel onglet)</i></span></a></li></ul></div>
+      <div inert class="bloc" data-de="5.06" data-a="5.42"><h2 id="t-la-nuit">La nuit</h2><p class="dates">Je code mes propres apps</p><h3>Ça part souvent d’un pote.</h3><p>L’un cherche du boulot, l’autre note ses séances de muscu n’importe où, et moi je cherche une montre introuvable. Alors le soir, je fabrique l’app qui manque, avec l’IA pour coder.</p></div>
+      <div inert class="bloc projets" data-de="5.48" data-a="5.90"><h3>En voici cinq.</h3><p><span class="souris">Passe la souris sur un écran</span><span class="doigt">Touche un écran</span> pour en savoir plus.</p><ul><li><a href="portfolio-details-9.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/jobrick.webp" alt="" width="56" height="56" decoding="async"><span><b>Jobrick</b><small>Veille d’offres</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-12.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/attime.webp" alt="" width="56" height="56" decoding="async"><span><b>AtTime</b><small>Chasse aux montres</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-10.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/produit-confidentiel.webp" alt="" width="56" height="56" decoding="async"><span><b>Produit SaaS, IA</b><small>Confidentiel</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-8.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/yet.webp" alt="" width="56" height="56" decoding="async"><span><b>YET</b><small>App iPhone, en bêta</small><i class="sr">(nouvel onglet)</i></span></a></li><li><a href="portfolio-details-11.html" target="_blank" rel="noopener"><img src="./assets/vignettes/p/gymbros.webp" alt="" width="56" height="56" decoding="async"><span><b>Gymbros</b><small>Sur l’App Store</small><i class="sr">(nouvel onglet)</i></span></a></li></ul><p class="suite">Et d’autres disponibles sur l’App Store.</p></div>
     </section>
     <section class="etape" id="ailleurs" aria-labelledby="t-ailleurs">
-      <div inert class="bloc" data-de="6.05" data-a="6.29"><h2 id="t-ailleurs">Ailleurs</h2><p class="dates">Ce qui me fait lever les yeux</p><h3>34 joueurs, une seule guilde.</h3><p>Je l’ai dirigée trois ans sur World of Warcraft. En 2023, top 3 mondial monk tank.</p></div>
-      <div inert class="bloc" data-de="6.32" data-a="6.52"><h3>Plus de 500 séries terminées.</h3><p>L’animation 2D et 3D, surtout. C’est elle qui m’a donné envie de créer des images.</p></div>
-      <div inert class="bloc" data-de="6.55" data-a="6.75"><h3>Un cadre, une lumière.</h3><p>Je me suis mis à la photo avec mon iPhone. J’apprends un peu tous les jours.</p></div>
-      <div inert class="bloc" data-de="6.78" data-a="6.98"><h3>Et un livre, toujours.</h3><p>Hermann Hesse, des dystopies, des romans psychologiques, des mangas et des manhwas.</p></div>
+      <div inert class="bloc" data-de="6.05" data-a="6.46"><h2 id="t-ailleurs">Ailleurs</h2><p class="dates">Ce qui me fait lever les yeux</p><h3>34 joueurs, une seule guilde.</h3><p>Je l’ai dirigée trois ans sur World of Warcraft. Ça apprend à écouter 34 personnes à la fois.</p></div>
+      <div inert class="bloc" data-de="6.54" data-a="6.98"><h3>Des images, et un livre.</h3><p>Plus de 500 séries terminées, surtout de l’animation. Des romans, des mangas, et la photo que j’apprends avec mon iPhone.</p></div>
     </section>
     <section class="etape" id="la-suite" aria-labelledby="t-la-suite">
-      <div inert class="bloc contact" data-de="7.08" data-a="8.50"><h2 id="t-la-suite">La suite</h2><p class="dates">Commence peut-être avec toi</p><h3>On fait un bout de route ?</h3><p>Je réponds sous 24 à 48 h.</p><ul class="liens"><li><a href="mailto:lucas.dansac@gmail.com">lucas.dansac@gmail.com</a></li><li><a href="https://www.linkedin.com/in/lucas-dansac/" target="_blank" rel="noopener">LinkedIn<i class="sr"> (nouvel onglet)</i></a></li><li><a href="../assets/CV_Lucas_Dansac.pdf" target="_blank" rel="noopener">CV en PDF<i class="sr"> (nouvel onglet)</i></a></li><li><a href="https://github.com/Komorebideuxiemedunom" target="_blank" rel="noopener">GitHub<i class="sr"> (nouvel onglet)</i></a></li></ul></div>
+      <div inert class="bloc contact" data-de="7.08" data-a="8.50"><h2 id="t-la-suite">La suite</h2><p class="dates">Le train repart bientôt</p><h3>On discute ?</h3><p>Un projet, une question ou juste un bonjour. Je réponds sous 24 à 48 h.</p><p class="action"><a href="mailto:lucas.dansac@gmail.com">M’écrire un mail</a></p><ul class="liens"><li><a href="https://www.linkedin.com/in/lucas-dansac/" target="_blank" rel="noopener">LinkedIn<i class="sr"> (nouvel onglet)</i></a></li><li><a href="https://github.com/Komorebideuxiemedunom" target="_blank" rel="noopener">GitHub<i class="sr"> (nouvel onglet)</i></a></li><li><a href="assets/CV_Lucas_Dansac.pdf" target="_blank" rel="noopener">CV en PDF<i class="sr"> (nouvel onglet)</i></a></li><li><a href="classique.html">Site classique</a></li></ul></div>
     </section>
   </main>
-  <div id="loading" role="status"><span>LD</span><p>Le voyage se prépare</p><div><i id="loadbar"></i></div></div>
+  <div id="loading">
+    <picture><source media="(max-aspect-ratio:17/20)" srcset="./assets/quai-tel.webp"><img src="./assets/quai.webp" alt="" fetchpriority="high"></picture>
+    <div class="accueil">
+      <p class="nom">Lucas Dansac</p>
+      <p class="profession">Communication, marketing et gestion de projet digital. En poste chez Q-Leap, au Luxembourg.</p>
+      <div class="choix">
+        <button id="guidee" hidden><b>Visite guidée</b><span>Un voyage en train, en 3D. Tu défiles, je raconte.</span></button>
+        <a href="classique.html"><b>Site classique</b><span>Tout mon parcours, sur une seule page.</span></a>
+      </div>
+      <div class="attente"><p id="etat" role="status">Le train arrive en gare</p><div><i id="loadbar"></i></div></div>
+      <p class="langue"><a href="en.html" lang="en" hreflang="en">English</a></p>
+    </div>
+  </div>
   <div id="bulle" role="group" aria-label="Projet" hidden><b></b><small></small><p></p><a target="_blank" rel="noopener">En savoir plus</a></div>
   <div id="notice" role="status" aria-live="polite"></div>
+  <script>
+  // Porte d'entree : le choix marche meme si la 3D ne demarre pas
+  (()=>{const $=s=>document.querySelector(s),L=$('#loading'),g=$('#guidee'),fond=document.querySelectorAll('header,main,#scene,.skip'),EN=document.documentElement.lang==='en';
+    const garde=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v);}catch{return null;}};
+    const lieux=['visite','nancy','cannes','luxembourg','q-leap','la-nuit','ailleurs','la-suite'];
+    const bloque=b=>{fond.forEach(e=>{e.inert=b;});document.documentElement.classList.toggle('ferme',b);};
+    bloque(true);g.hidden=false;window.visite=false;
+    const part=()=>{window.visite=true;garde('visite','1');L.classList.add('part');dispatchEvent(new Event('visite'));};
+    window.porte=()=>{bloque(false);L.classList.add('done');};
+    window.panne=()=>{bloque(true);L.classList.remove('done','part');L.classList.add('panne');g.hidden=true;garde('visite','');$('#etat').textContent=EN?'The 3D tour can’t run on this device. The classic site has everything.':'La visite en 3D ne passe pas sur cet appareil. Tout est dans le site classique.';};
+    g.addEventListener('click',part);if(garde('visite')||lieux.includes(location.hash.slice(1)))part();
+    addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||(e.target===window&&!window.__scene))window.panne();},true);
+  })();
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

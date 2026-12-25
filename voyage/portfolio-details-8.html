@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#102338">
+  <meta name="description" content="Une liste d’envies pour iPhone, avec Sol, un assistant IA">
+  <title>YET, un projet de Lucas Dansac</title>
+  <link rel="icon" href="./assets/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icone-180.png">
+  <link rel="canonical" href="https://lucasdansac.com/voyage/portfolio-details-8.html">
+  <link rel="alternate" hreflang="fr" href="https://lucasdansac.com/voyage/portfolio-details-8.html">
+  <link rel="alternate" hreflang="en" href="https://lucasdansac.com/voyage/portfolio-details-8-en.html">
+  <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="YET, un projet de Lucas Dansac"><meta property="og:description" content="Une liste d’envies pour iPhone, avec Sol, un assistant IA">
+  <meta property="og:url" content="https://lucasdansac.com/voyage/portfolio-details-8.html"><meta property="og:image" content="https://lucasdansac.com/voyage/assets/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./pages.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header><a class="nom" href="classique.html">Lucas Dansac</a><nav aria-label="Navigation principale"><a href="classique.html#resume">Parcours</a><a href="classique.html#portfolio">Projets</a><a href="classique.html#skills">Compétences</a><a class="visite" href="./#visite">Visite guidée</a><a href="portfolio-details-8-en.html" lang="en" hreflang="en">English</a><a class="ecrire" href="mailto:lucas.dansac@gmail.com">M’écrire</a></nav></header>
+<main id="contenu">
+<article class="projet">
+  <a class="retour" href="classique.html#portfolio">Tous les projets</a>
+  <h1>YET</h1><p class="accroche">Une liste d’envies pour iPhone, avec Sol, un assistant IA</p>
+  <div class="galerie" tabindex="0" role="group" aria-label="Images du projet, à faire défiler"><img src="./assets/projets/yet-1.webp" width="1500" height="938" alt="YET : la liste, Aujourd’hui avec le compte à rebours, et Sol" decoding="async"><img src="./assets/projets/yet-2.webp" width="1500" height="938" alt="Sol : idées, cerveaux de Sol et questions pour mieux préparer une envie" loading=lazy decoding="async"><img src="./assets/projets/yet-3.webp" width="1500" height="938" alt="Fiche d’une envie, moments et récap de l’année" loading=lazy decoding="async"><img src="./assets/projets/yet-4.webp" width="1500" height="938" alt="Ce que Sol peut voir, YET+ et notifications" loading=lazy decoding="async"><img src="./assets/projets/yet-5.webp" width="1500" height="938" alt="Mode sombre, avec un souvenir qui revient" loading=lazy decoding="async"></div>
+  <div class="colonnes"><div class="recit"><p class="accroche">YET, c’est une bucket list qui aide vraiment à passer à l’action. Sol, son assistant IA, propose le bon moment selon la saison, la météo et l’agenda, découpe chaque envie en étapes et trouve de vrais lieux autour de soi. Des amis la testent déjà via TestFlight.</p><p>Les envies se vivent aussi à plusieurs : listes partagées par iCloud, amis ajoutés par un simple lien, « Faire à plusieurs » depuis une envie. Une alerte prévient quand on passe près d’un lieu de sa liste, un compte à rebours se lance dès qu’une date est confirmée, et les souvenirs reviennent un an après (« il y a un an aujourd’hui… »). Sol fonctionne en plusieurs cerveaux qui se relaient : des règles embarquées toujours disponibles, Apple Intelligence sur l’iPhone, un petit modèle entraîné pour l’app et téléchargé à la demande, et un serveur pour les demandes en ligne. YET+ retire la publicité et donne plus de Sol.</p><section><h2>Le problème</h2><p>Une bucket list, on la remplit, puis on l’oublie. Je voulais une app qui donne envie d’y revenir et qui aide à passer à l’action au bon moment, sans compte à créer, avec les données gardées dans l’iCloud de chacun.</p></section><section><h2>Ce que j’ai fait</h2><p>Tout, de A à Z : l’idée, le produit, l’expérience (parcours, écrans, ton de Sol) et le développement, avec Claude Code comme binôme. J’ai conçu l’architecture de Sol (règles fiables, IA sur l’appareil, serveur Cloudflare avec quota et vérification de l’abonnement), entraîné un modèle Qwen3 1,7 B sur plus de 2 000 exemples propres à l’app, mis en place la synchronisation iCloud et les listes partagées, le modèle économique (abonnement YET+, publicité avec consentement RGPD) et la publication automatique (Codemagic, TestFlight, App Store).</p></section><section><h2>Résultat</h2><p>En bêta : mes amis la testent via TestFlight, avec des mises à jour régulières et 75 tests automatisés. Un garde-fou bloque les contenus dangereux, quel que soit le moteur d’IA.</p></section><h2>Ce que j’ai apporté</h2><dl class="roles"><div><dt>Produit &amp; UX</dt><dd>Un parcours pensé pour revenir chaque jour : le prochain truc à faire, des comptes à rebours sur date confirmée, des souvenirs qui reviennent. Sol propose, on valide d’un geste.<span>SwiftUI, Codemagic, App Store</span></dd></div><div><dt>iOS &amp; iCloud</dt><dd>SwiftUI, SwiftData synchronisé par iCloud, listes partagées (CloudKit), amis sans compte, météo (WeatherKit), alerte « tout près », abonnement StoreKit 2.<span>SwiftData, CloudKit, StoreKit 2</span></dd></div><div><dt>IA : Sol</dt><dd>Règles embarquées, Apple Intelligence, mini-modèle fine-tuné (MLX), serveur Cloudflare Workers ; vrais lieux via Plans ; garde-fou de sécurité.<span>Foundation Models, MLX, Cloudflare</span></dd></div></dl></div><aside><dl class="infos"><div><dt>Catégorie</dt><dd>Apps &amp; outils</dd></div><div><dt>Plateforme</dt><dd>iPhone (iOS 17+), en bêta</dd></div><div><dt>Date</dt><dd>09/2026, En cours</dd></div><div><dt>Équipe</dt><dd>Projet solo, avec Claude Code</dd></div><div><dt>Rôles</dt><dd>Produit, Conception, Développement, IA</dd></div></dl></aside></div>
+  <p class="suivant"><a href="portfolio-details-11.html">Projet suivant<b>Gymbros</b></a></p>
+</article>
+</main>
+<footer><p>© 2026 Lucas Dansac. Site fait main, avec de l’IA et beaucoup de trains.</p></footer>
+</body>
+</html>

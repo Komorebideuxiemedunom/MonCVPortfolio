@@ -163,8 +163,8 @@ export async function construitNancy({renderer,camera,gltf,env,materials,lead,co
  // Architecture
  viaduc(scene,geo,mats,rnd,mobile);await pause();const pots=facades(scene,mats);await pause();fronton(scene,mats);cathedrale(scene,mats);await pause();const uVille=ville(scene,mats,mobile);
  {const l=pots.map((p,i)=>M(p[0],p[1],p[2],p[3],1.35));instances(scene,nymphe,mats.marbre,l.filter((_,i)=>i%2),{ombre:false});instances(scene,roi,mats.marbre,l.filter((_,i)=>!(i%2)),{ombre:false});}
- const gr=grille(),grilles=[M(33,0,-27,-.62,1.12),M(8.5,0,-104,.42,1.12),M(68,0,-14,-.95,1)];instances(scene,gr.fe,mats.fer,grilles);instances(scene,gr.or,mats.or,grilles);
- const uF=[fontaine(scene,mats,29.2,-21.6,-.62,fig,.86)];if(!mobile)uF.push(fontaine(scene,mats,11.2,-97.8,.42,fig,.8));
+ await pause();const gr=grille(),grilles=[M(33,0,-27,-.62,1.12),M(8.5,0,-104,.42,1.12),M(68,0,-14,-.95,1)];instances(scene,gr.fe,mats.fer,grilles);instances(scene,gr.or,mats.or,grilles);
+ await pause();const uF=[fontaine(scene,mats,29.2,-21.6,-.62,fig,.86)];await pause();if(!mobile)uF.push(fontaine(scene,mats,11.2,-97.8,.42,fig,.8));
  // Stanislas, au centre, le doigt pointe
  {const pd=fond([B(5.4,.4,5.4,0,.2,0),B(4.4,.4,4.4,0,.6,0),B(2.7,.5,2.7,0,1.05,0),B(2.2,3.0,2.2,0,2.8,0),B(2.7,.25,2.7,0,4.4,0),B(2.4,.2,2.4,0,4.6,0),B(2.45,.18,2.45,0,1.4,0),B(2.4,.14,2.4,0,4.18,0),...[0,1,2,3].flatMap(k=>[B(1.5,1.9,.08,0,2.8,1.12),B(1.2,1.6,.08,0,2.8,1.16)].map(g=>g.rotateY(k*Math.PI/2)))]);const p=new T.Mesh(pd,mats.socle);p.position.set(45,0,-62);p.castShadow=p.receiveShadow=true;scene.add(p);const s=new T.Mesh(roi,std(0x7d7a5c,.5,{metalness:.35,envMapIntensity:1.3}));s.position.set(45,4.7,-62);s.scale.setScalar(2.1);s.rotation.y=-.5;s.castShadow=true;scene.add(s);const l=new T.PointLight(0xffb062,60,16,2);l.position.set(41,3.2,-53);scene.add(l);}
  // Lampadaires, bornes, arbres en caisse

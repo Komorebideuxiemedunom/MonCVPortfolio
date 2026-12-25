@@ -43,7 +43,8 @@ export function creePost({camera,cible,sortie,smaa,tunnel}){
  const cur={...NEUTRE},vp=new T.Matrix4(),av=new T.Matrix4(),proj=new T.Vector3(),dir=new T.Vector3();let tier=null,prem=true;
  return {passes:{ao,file,rayons,bloom,etalon},
   regarde(nom){const r={...NEUTRE,...REGARDS[nom]};Object.assign(cur,r);bloom.strength=r.bloom[0];bloom.radius=r.bloom[1];bloom.threshold=r.bloom[2];ao.u.rayon.value=r.rayon;ao.u.force.value=r.ao;rayons.u.teinte.value.set(r.teinte);rayons.u.dedans.value=r.dedans;const e=etalon.uniforms;e.ombre.value.set(...r.ombre);e.clair.value.set(...r.clair);for(const k of ['gamma','sat','contraste','vignette','expo'])e[k].value=r[k];prem=true;},
-  niveau(q){tier=q;ao.enabled=q.ao;bloom.enabled=q.bloom;smaa.enabled=q.smaa;etalon.uniforms.aberr.value=q.n>1?1:0;etalon.uniforms.net.value=q.scale<.95?.55:.25;},
+  niveau(q){tier=q;ao.enabled=q.ao;bloom.enabled=q.bloom;smaa.enabled=q.smaa;etalon.uniforms.aberr.value=q.n>1?1:0;},
+  agrandi(oui,scale){etalon.uniforms.grain.value=oui?0:1;etalon.uniforms.net.value=oui?.08:scale<.95?.55:.25;},
   taille(w,h){etalon.uniforms.px.value.set(1/w,1/h);},
   chauffe(){rayons.enabled=!!tier.rayons;},
   maj(dt,temps,soleil,reduit,actif=true){etalon.uniforms.t.value=reduit?0:temps;vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
@@ -53,25 +54,17 @@ export function creePost({camera,cible,sortie,smaa,tunnel}){
 }
 // Niveaux de qualite, du plus leger au plus riche
 export const NIVEAUX=[
- {n:0,nom:'légère',scale:.55,dpr:1,samples:0,ao:false,rayons:false,file:false,bloom:false,smaa:false,part:.25,herbe:.35,ombre:8,carte:.5,pas:.4},
- {n:1,nom:'allégée',scale:.70,dpr:1,samples:0,ao:false,rayons:true,file:false,bloom:true,smaa:true,part:.45,herbe:.55,ombre:4,carte:.5,pas:.6},
- {n:2,nom:'équilibrée',scale:.85,dpr:1,samples:2,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:.7,herbe:.8,ombre:3,carte:1,pas:.8},
- {n:3,nom:'haute',scale:1,dpr:1,samples:4,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1,herbe:1,ombre:2,carte:1,pas:1},
- {n:4,nom:'maximale',scale:1,dpr:1.5,samples:4,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1.0,herbe:1,ombre:2,carte:1,pas:1}];
+ {n:0,nom:'légère',scale:.55,dpr:1,samples:0,ao:false,rayons:false,file:false,bloom:true,smaa:true,part:.25,herbe:.35,ombre:8,carte:.5,pas:.4,sortie:1,pixels:.75,affiche:2.1,tol:2,miroir:2},
+ {n:1,nom:'allégée',scale:.70,dpr:1,samples:2,ao:false,rayons:true,file:false,bloom:true,smaa:true,part:.45,herbe:.55,ombre:4,carte:.5,pas:.6,sortie:1,pixels:1.1,affiche:3,tol:1.7,miroir:2},
+ {n:2,nom:'équilibrée',scale:.85,dpr:1,samples:2,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:.7,herbe:.8,ombre:3,carte:1,pas:.8,sortie:1.25,pixels:1.8,affiche:4,tol:1.5,miroir:1},
+ {n:3,nom:'haute',scale:1,dpr:1,samples:4,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1,herbe:1,ombre:2,carte:1,pas:1,sortie:1.5,pixels:2.6,affiche:6,tol:1,miroir:1},
+ {n:4,nom:'maximale',scale:1,dpr:1.5,samples:4,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1.0,herbe:1,ombre:2,carte:1,pas:1,sortie:2,pixels:5.5,affiche:8.3,tol:.8,miroir:1}];
 // Telephone : ecran dense, donc on compte en pixels d'affichage ; pas de lissage materiel
 export const NIVEAUX_MOBILE=[
- {n:0,nom:'légère',scale:.8,dpr:1,samples:0,ao:false,rayons:false,file:false,bloom:false,smaa:false,part:.3,herbe:.45,ombre:8,carte:.5,pas:.4},
- {n:1,nom:'allégée',scale:1.05,dpr:1,samples:0,ao:false,rayons:true,file:false,bloom:true,smaa:false,part:.5,herbe:.7,ombre:4,carte:.75,pas:.5},
- {n:2,nom:'équilibrée',scale:1.35,dpr:1,samples:0,ao:false,rayons:true,file:false,bloom:true,smaa:true,part:.75,herbe:1,ombre:3,carte:1,pas:.7},
- {n:3,nom:'haute',scale:1.7,dpr:1,samples:0,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1,herbe:1,ombre:2,carte:1,pas:.85}];
+ {n:0,nom:'légère',scale:.8,dpr:1,samples:0,ao:false,rayons:false,file:false,bloom:true,smaa:true,part:.3,herbe:.45,ombre:8,carte:.5,pas:.4,sortie:1.6,pixels:.45,affiche:1.1,tol:2,miroir:2},
+ {n:1,nom:'allégée',scale:1.05,dpr:1,samples:0,ao:false,rayons:true,file:false,bloom:true,smaa:true,part:.5,herbe:.7,ombre:4,carte:.75,pas:.5,sortie:2,pixels:.6,affiche:1.6,tol:1.8,miroir:2},
+ {n:2,nom:'équilibrée',scale:1.35,dpr:1,samples:0,ao:false,rayons:true,file:false,bloom:true,smaa:true,part:.75,herbe:1,ombre:3,carte:1,pas:.7,sortie:2.2,pixels:.85,affiche:2,tol:1.5,miroir:1},
+ {n:3,nom:'haute',scale:1.7,dpr:1,samples:0,ao:true,rayons:true,file:true,bloom:true,smaa:true,part:1,herbe:1,ombre:2,carte:1,pas:.85,sortie:2.5,pixels:1.3,affiche:2.6,tol:1.4,miroir:1}];
 // Point de depart d'apres la machine, puis reglage d'apres le temps reel de la carte graphique
 export function premierNiveau(renderer,mobile){const g=renderer.getContext(),x=g.getExtension('WEBGL_debug_renderer_info'),s=String(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'').toLowerCase(),mem=navigator.deviceMemory??8,c=navigator.hardwareConcurrency??8;
  if(/swiftshader|llvmpipe|software|basic render/.test(s))return 0;if(mobile)return /apple gpu/.test(s)||c>=8?1:0;if(/rtx|radeon rx [67-9]\d{3}|arc\(tm\) [ab]|apple m\d (pro|max|ultra)/.test(s))return 3;if(/gtx|apple m\d|radeon rx|quadro/.test(s))return 2;if(/intel|uhd|iris|vega|radeon\(tm\) graphics|mali|adreno/.test(s))return 1;return mem<=4||c<=4?1:2;}
-export class Regulateur{constructor(renderer,depart,change,mobile){this.gl=renderer.getContext();this.ext=this.gl.getExtension('EXT_disjoint_timer_query_webgl2');this.i=depart;this.table=mobile?NIVEAUX_MOBILE:NIVEAUX;this.max=this.table.length-1;this.change=change;this.auto=true;this.im=[];this.gpu=0;this.t=0;this.monte=null;this.k=0;this.bas=0;}
- debut(){if(!this.ext||this.q||++this.k%8)return;this.q=this.gl.createQuery();this.gl.beginQuery(this.ext.TIME_ELAPSED_EXT,this.q);this.ouvert=true;}
- fin(){if(this.ouvert){this.gl.endQuery(this.ext.TIME_ELAPSED_EXT);this.ouvert=false;return;}if(this.q&&this.gl.getQueryParameter(this.q,this.gl.QUERY_RESULT_AVAILABLE)){if(!this.gl.getParameter(this.ext.GPU_DISJOINT_EXT)){const ms=this.gl.getQueryParameter(this.q,this.gl.QUERY_RESULT)/1e6;this.gpu=this.gpu?this.gpu*.8+ms*.2:ms;}this.gl.deleteQuery(this.q);this.q=null;}}
- // Baisse vite, remonte prudemment, et retient un niveau qui n'a pas tenu
- pas(ms,pause){if(pause||ms>400){this.im.length=0;this.t=0;return;}this.im.push(ms);this.t+=ms;if(this.t<1600||this.im.length<20)return;const l=this.im.sort((a,b)=>a-b),med=l[l.length>>1];this.im=[];this.t=0;if(!this.auto)return;
-  if(med>21){this.bas++;if(this.bas>=2||med>32){this.bas=0;if(this.monte&&performance.now()-this.monte<15000)this.max=Math.max(0,this.i-1);if(this.i>0)this.va(this.i-1);}return;}this.bas=0;
-  const libre=this.gpu?this.gpu<(this.i>=3?4.5:7):med<9.5||(med<17.5&&++this.k%5===0);if(libre&&this.i<this.max&&(!this.monte||performance.now()-this.monte>4000)){this.monte=performance.now();this.va(this.i+1);}}
- va(i){this.i=i;this.gpu=0;this.change(this.table[i]);}}
